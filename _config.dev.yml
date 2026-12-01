@@ -2,7 +2,7 @@ environment: development
 # Site
 title: Cuong Nguyen Sy Manh
 bio: "The hardest victory is the victory over self"
-description: "My gender is XY. Interested XX."
+description: "Technical Lead: .NET, cloud-native microservices and AI-assisted engineering."
 reading_time: true
 words_per_minute: 200
 logo: "assets/img/mylogo/logo.jpeg"

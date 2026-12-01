@@ -2,7 +2,7 @@ environment: production
 # Site
 title: Cuong Nguyen Sy Manh
 bio: "The hardest victory is the victory over self"
-description: "My gender is XY. Interested XX."
+description: "Technical Lead: .NET, cloud-native microservices and AI-assisted engineering."
 reading_time: true
 words_per_minute: 200
 logo: "assets/img/mylogo/doffy-logo.webp"
@@ -39,7 +39,6 @@ google:
     #ad-slot:
 #bing-verify:
 email: cuongnsm@gmail.com
-phone: "+84972647258"
 #github-url:         cuongnsm
 #stackoverflow:     123456/username   from a "http://stackoverflow.com/users/123456/username" link
 linkedin: cuongnguyensymanh

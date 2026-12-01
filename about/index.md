@@ -6,14 +6,14 @@ date: 2019-01-01
 comments: false
 ---
 
-# Technical Solution Introduction
+# About
 
 ## About Me
 
 **Cuong Nguyen Sy Manh (Doffy)**  
-**Technical Solution Architect & Software Engineer**
+**Technical Lead | .NET & Cloud-Native Architecture | AI-Assisted Engineering**
 
-📧 [cuongnsm@gmail.com](mailto:cuongnsm@gmail.com) | 📞 +84 972647258 | [LinkedIn](https://linkedin.com/in/cuongnguyensymanh)  
+📧 [cuongnsm@gmail.com](mailto:cuongnsm@gmail.com) | [LinkedIn](https://linkedin.com/in/cuongnguyensymanh) | [GitHub](https://github.com/ddoffy)  
 🌏 Fluent in English & Vietnamese  
 📍 Guadalajara, Mexico
 
@@ -21,9 +21,9 @@ comments: false
 
 ## Professional Summary
 
-With over eight years of extensive experience in software engineering, my journey has encompassed diverse projects and international collaborations. My technical expertise spans across languages and platforms such as **.NET**, **Golang**, **Node.js**, **Python**, and most recently, **Rust**—a language I've embraced enthusiastically for its performance, safety, and innovative features.
+With 10 years of experience, I deliver .NET and cloud-native microservices platforms for international clients in the US, Singapore, Japan and Malaysia. I have led teams of up to ~15 engineers across application, data and DevOps, working directly with clients and external vendors. My work spans requirements, architecture, delivery and mentoring.
 
-Currently serving as a **Technical Solution Architect** since 2021, I've had the opportunity to work closely with clients from the US, Singapore, and Malaysia, both remotely and onsite. My role involves requirement discussions, system analysis, architectural suggestions, and hands-on development to ensure robust solutions tailored precisely to clients' business needs.
+I use Claude (and, before it, GitHub Copilot) in my daily engineering work, and I build custom CLIs and MCP servers to automate workflows that built-in tools cannot reach. Outside .NET, I enjoy **Rust** and **Golang** for tooling and personal projects.
 
 My philosophy, inspired by Wang Yangming’s insight—"rectifying the mind to extend true knowledge"—guides me towards constant learning, thoughtful introspection, and ethical practice in all professional endeavors.
 
@@ -31,62 +31,41 @@ My philosophy, inspired by Wang Yangming’s insight—"rectifying the mind to e
 
 ## Core Competencies
 
-- **Programming Languages & Technologies:**
-  - Experienced in `.NET`, `Golang`, `Node.js`, `Python`
-  - Proficient and deeply passionate about `Rust`
-
-- **Software Development Methodologies:**
-  - Agile methodologies
-  - Microservices and Monolithic architectures
-  - Design principles: KISS, DRY
-  - Skilled at Web API/Service development
-
-- **Databases & Caching Systems:**
-  - Relational Databases: MS SQL, MySQL, PostgreSQL
-  - NoSQL: MongoDB
-  - Caching solutions: Redis (Memory & Distributed Cache)
-
-- **Tools & Platforms:**
-  - Version Control: Git
-  - ELK Stack for logging and monitoring
-  - Comfortable with Unix/Linux environments
-  - Vim user
+- **Core:** C#/.NET Core, ASP.NET (Web API, MVC), React, Angular, TypeScript/JavaScript, SQL
+- **Data & Messaging:** MS SQL Server, PostgreSQL, Redis, Entity Framework, RabbitMQ, Hangfire
+- **Cloud & DevOps:** AWS, Docker, Azure DevOps, Git, ELK Stack
+- **Architecture & Practices:** Microservices, Clean Architecture, SOLID, Agile/Scrum
+- **AI-Assisted Development:** Claude (2026 – Present), GitHub Copilot (2025); custom CLIs and MCP servers
+- **Platforms:** macOS, Linux (cross-platform .NET Core development with Docker); Vim user
+- **Additional:** Python, Node.js, Golang, Rust, VueJS, MySQL, MongoDB
 
 ---
 
 ## Career Highlights
 
-### Technical Solution Architect (2018–Present)  
+### Software Architect / Senior Software Engineer (2018 – Present)
 **FPT Software (Vietnam, Malaysia, Singapore, Mexico)**
 
-- Collaborated with international clients, primarily from US, Singapore, and Malaysia, in requirement discussions, technical analysis, and solution delivery.
-- Developed Proof of Concepts (POC) and system architectures tailored to diverse business scenarios.
-- Conducted root cause analysis and troubleshooting, delivering stable, maintainable solutions.
-- Worked independently, both onsite and remotely, efficiently managing tasks and maintaining effective communication.
+Technical leader on international client projects, from architecture to delivery.
 
-### Software Developer (2016–2018)  
+- **Automotive client, US (2024 – Present):** built backend microservices for a multi-tenant vehicle remarketing platform and contributed to its migration from a legacy monolith; automate engineering workflows with Claude.
+- **Automotive client, International (2022 – 2023), Technical Solution Lead:** led ~15 engineers across three teams (Application, Data, DevOps); delivered a pay-per-call third-party API and consumer web products; moved business logic from legacy stored procedures into .NET Core services and migrated the platform from on-premises to AWS, eliminating recurring production incident calls; automated the data ETL pipeline.
+- **FinTech client, Singapore (2020 – 2021), Technical Lead:** led 7 developers in Vietnam on the accounting domain of an investment platform, working directly with the client and other vendors.
+- **Energy client, Japan (2019 – 2020), Senior Developer:** multi-tenant energy platform for the Japanese market.
+- **Oil & Gas client, Malaysia (2018 – 2019), Onsite Senior Developer:** project management web application, delivered on-site in Kuala Lumpur.
+
+### Software Developer (2016 – 2018)
 **Global Software**
 
-- Actively engaged in requirement analysis, web & desktop application development.
-- Mentored and trained interns, providing guidance and expertise.
-
-### Internship (2015)  
-**FPT Software Ho Chi Minh City**
-
-- Achieved Global Student Talent certification, marking the beginning of my professional journey in software engineering.
+- Developed and maintained web and desktop applications across the full lifecycle, from requirements to deployment; trained and mentored new interns.
 
 ---
 
-## Education (2012-2017)
+## Education & Certifications
 
-**Bachelor of Engineering in Software Engineering** 
-Viet Nam National University Ho Chi Minh City - University Of Information Technology
-
----
-
-## Certifications & Awards
-
-- **Global Student Talent Certification** (FPT Software)
+- **Bachelor of Engineering in Software Engineering** (2012 – 2017)  
+  Vietnam National University Ho Chi Minh City – University of Information Technology
+- **Global Software Talent Program – .NET Developer** (2015), FPT Software
 
 ---
 
