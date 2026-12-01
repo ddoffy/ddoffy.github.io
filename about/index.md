@@ -36,7 +36,7 @@ My philosophy, inspired by Wang Yangming’s insight—"rectifying the mind to e
 - **Cloud & DevOps:** AWS, Docker, Azure DevOps, Git, ELK Stack
 - **Architecture & Practices:** Microservices, Clean Architecture, SOLID, Agile/Scrum
 - **AI-Assisted Development:** Claude (2026 – Present), GitHub Copilot (2025); custom CLIs and MCP servers
-- **Platforms:** macOS, Linux (cross-platform .NET Core development with Docker); Vim user
+- **Platforms:** macOS, Linux (cross-platform .NET Core development with Docker); Neovim user
 - **Additional:** Python, Node.js, Golang, Rust, VueJS, MySQL, MongoDB
 
 ---
