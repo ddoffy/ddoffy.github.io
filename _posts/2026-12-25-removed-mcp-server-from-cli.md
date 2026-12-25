@@ -24,7 +24,15 @@ On 29 April I added ordinary subcommands such as `daps get` and `daps search`. T
 
 On 1 June I removed the MCP server: 335 lines in one file, plus two dependencies that only it used. My commit message gave the reason in one line: "native CLI + interactive REPL only — no agent protocol layer".
 
-Once the subcommands existed, an agent with a shell could already do everything the server offered. Keeping both meant describing and changing every operation twice.
+Behind that line were three practical reasons:
+
+- **Tokens.** In my experience MCP servers burn a lot of them. Many assistants load every tool description into the context, whether they need the tool or not.
+- **Confusion.** A long list of tools also confuses the model.
+- **Resources.** A local MCP server like this one has to start with the session and then stay running. A CLI starts when it is called, does its job and exits.
+
+What works better for me is a skill, a short instruction file the agent loads only when it needs it, combined with native or custom CLIs. Once daps had subcommands, an agent with a shell could already do everything the server offered.
+
+These are my observations from daily use, not a benchmark.
 
 Agents still needed to learn how to use the tool, so in November I added `daps guide`. It prints a short reference that needs no AWS access. Its first line carries a hash of the content, and an agent that already holds that hash can ask again:
 
@@ -48,5 +56,5 @@ A secure default that can fail silently is not a secure default.
 
 ## When I would choose each
 
-- **CLI first** when the agent already has a shell and people need the tool too.
+- **A skill plus a CLI first** when the agent already has a shell and people need the tool too.
 - **MCP** when the assistant has no shell, or when you want to expose only a fixed set of operations.
