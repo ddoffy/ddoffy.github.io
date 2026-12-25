@@ -73,6 +73,21 @@ A secure default that can fail silently is not a secure default.
 
 MCP is not bad, and a CLI is not always better. The right choice depends on the problem: who uses the tool, where the assistant runs, and what it should be allowed to do.
 
+| The situation | Use | Because |
+|---|---|---|
+| The assistant has no shell | MCP | It cannot run a command |
+| The users are not developers | MCP | They should not have to install a tool |
+| Access must be limited | MCP | The server offers only what you wrote |
+| Many people share one service | MCP | Sign-in, permissions and logs stay in one place |
+| The agent already has a shell | CLI | It can run the tool today |
+| People, scripts and CI need it too | CLI | You build, fix and document it once |
+| A good CLI already exists | CLI | Wrapping it adds work, not ability |
+| The tool is needed only sometimes | CLI | It costs no tokens in other sessions |
+| The output is large | CLI | The agent can filter it before reading |
+| Both groups need the same operations | Both | Neither interface reaches everyone |
+
+The reasons in more detail:
+
 ### Use MCP when
 
 - **The assistant has no shell**, such as a chat app in a browser or on a phone. *Why:* it cannot run a command, so a CLI is out of reach. MCP gives it a way in.
