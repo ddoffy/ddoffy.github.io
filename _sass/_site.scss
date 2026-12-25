@@ -119,6 +119,8 @@ h1 { font-size: 1.75rem; letter-spacing: -.02em; text-wrap: balance; }
 .demo .ps { -webkit-user-select: none; user-select: none; }
 .demo figcaption { max-width: 42rem; margin-top: .75rem; color: var(--muted); font-family: var(--sans); }
 
+.nickname { color: var(--path); white-space: nowrap; }
+
 /* Long text */
 .prose {
   font: 400 1.125rem/1.7 var(--sans);
