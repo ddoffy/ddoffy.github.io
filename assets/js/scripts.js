@@ -7,8 +7,14 @@ $(function() {
         }
     });
 });
-// Need this to show animation when go back in browser
-window.onunload = function() {};
+// Show the page again when the browser restores it after Back or Forward
+$(window).on("pageshow", function(event) {
+    if (event.originalEvent.persisted) {
+        $(".container, .wrapper")
+            .removeClass("fadeOut")
+            .addClass("fadeIn");
+    }
+});
 
 // Add lightbox class to all image links
 $(
@@ -67,47 +73,4 @@ $(document).ready(function() {
         // make it unique to apply your CSS animations just to this exact popup
         mainClass: "mfp-fade"
     });
-  // access device location and tracking location 
-    // getLocation();
-    // send information to server and save to database 
-    // tracking(null);
 });
-
-// global varriables for device location 
-//var position;
-
-function tracking(position) {
-  // get information location 
-    var latitude = 0,
-        longitude = 0;
-    if (position) {
-        latitude = position.Latitude;
-        longitude = position.Longitude;
-    }
-    console.log(position);
-
-    // send information to server
-    $.post(
-        "https://cuongnsm.azurewebsites.net/api/tracking?latitude=" + latitude + "&longitude=" + longitude,
-        function() {
-            console.log("success");
-        }
-    );
-}
-
-function getLocation() {
-    if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(setPosition);
-    } else {
-        console.log("Can't have permission access location ");
-    }
-}
-
-function setPosition(position) {
-    var position =  {
-        Latitude: position.coords.latitude,
-        Longitude: position.coords.longitude
-    };
-    // retry send tracking again with location 
-    tracking(position);
-}

@@ -206,3 +206,30 @@ kbd {
     font-weight: 300;
     margin-bottom: 10px;
 }
+
+// homepage intro
+.headline {
+    @include font-rem(20);
+    font-weight: bold;
+    margin: 10px 0;
+}
+.subheadline {
+    @include font-rem(16);
+    margin: 10px 0;
+}
+.motto {
+    @include font-rem(14);
+    font-weight: 300;
+    margin: 10px 0 15px;
+}
+
+// language label
+.lang-label {
+    display: inline-block;
+    @include font-rem(12);
+    font-weight: normal;
+    padding: 2px 8px;
+    border: 1px solid $color_pink_swan;
+    border-radius: 3px;
+    color: $color_tuatara;
+}

@@ -1,4 +1,6 @@
 ---
+layout: post
+lang: vi
 title: "Làm thế nào để có những Steve Jobs Việt Nam?"
 date: 2026-06-16
 draft: false

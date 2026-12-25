@@ -1,0 +1,22 @@
+# Projects shown on /projects/, in this order.
+# Public repositories only.
+
+- name: daps
+  url: https://github.com/ddoffy/daps
+  stack: Rust
+  description: "A command-line tool for AWS Systems Manager Parameter Store and Secrets Manager. Browse parameters in an interactive prompt with tab completion and fuzzy search, or run single commands from scripts. Locally cached values are encrypted with AES-256."
+
+- name: rally-pr
+  url: https://github.com/ddoffy/rally-pr
+  stack: Node.js
+  description: "A command-line tool that creates a GitHub pull request with its title and body taken from a Rally user story or defect. It also searches Rally and prints links to its items from the terminal."
+
+- name: dup-cli
+  url: https://github.com/ddoffy/dup-cli
+  stack: Rust
+  description: "A command-line tool that uploads files and whole folders to an HTTP endpoint in parallel. Published on crates.io: cargo install dup-cli."
+
+- name: id-photo-grid
+  url: https://github.com/ddoffy/id-photo-grid
+  stack: Python, FastAPI
+  description: "Lays out ID photos in a grid for printing, with a choice of paper size, photo size and resolution. Works as a command-line tool, a REST API or a web page. The README is in Vietnamese."

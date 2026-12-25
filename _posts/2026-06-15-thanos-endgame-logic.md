@@ -1,5 +1,6 @@
 ---
 layout: post
+lang: vi
 title: "Sự Phi Lý Của Endgame Và Lỗ Hổng Chiến Lược Của Thanos"
 date: 2026-06-15 11:20:00 -0600
 categories: [philosophy, analysis]
