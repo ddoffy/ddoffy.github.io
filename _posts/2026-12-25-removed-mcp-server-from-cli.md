@@ -69,7 +69,25 @@ daps encrypts the values it caches on disk. Until December 2026, if you had not 
 
 A secure default that can fail silently is not a secure default.
 
-## When I would choose each
+## Start from the problem, not the technology
 
-- **A skill plus a CLI first** when the agent already has a shell and people need the tool too.
-- **MCP** when the assistant has no shell, or when you want to expose only a fixed set of operations.
+MCP is not bad, and a CLI is not always better. The right choice depends on the problem: who uses the tool, where the assistant runs, and what it should be allowed to do.
+
+**Use MCP when:**
+
+- **The assistant has no shell**, such as a chat app in a browser or on a phone.
+- **The users are not developers** and should not have to install or run a command-line tool.
+- **Access must be limited** to a fixed set of operations, and a shell would allow too much.
+- **Many people share one service**, and sign-in and permissions should be managed in one place.
+
+**Use a CLI, with a skill or a guide, when:**
+
+- **The agent already has a shell**, as coding agents usually do.
+- **People, scripts and CI need the same tool**, not only the assistant.
+- **A good CLI already exists**, such as `git` or `aws`. Wrapping it again adds work and no new ability.
+- **The tool is needed only sometimes**, so it should cost nothing in the other sessions.
+- **The output is large**, and can be filtered before the model reads it.
+
+**Use both** when the same operations must serve both groups. Then keep the logic in one place and make each interface thin.
+
+For daps the answers were simple: I am a developer, my agent has a shell, and I use the same tool by hand. That is a CLI problem. If I had to give a support team safe access to a few parameters from a chat app, I would build the MCP server again.
