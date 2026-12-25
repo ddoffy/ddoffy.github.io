@@ -208,15 +208,6 @@ kbd {
 }
 
 // homepage intro
-.headline {
-    @include font-rem(20);
-    font-weight: bold;
-    margin: 10px 0;
-}
-.subheadline {
-    @include font-rem(16);
-    margin: 10px 0;
-}
 .motto {
     @include font-rem(14);
     font-weight: 300;
