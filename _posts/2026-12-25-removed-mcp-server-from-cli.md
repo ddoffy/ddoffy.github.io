@@ -73,21 +73,27 @@ A secure default that can fail silently is not a secure default.
 
 MCP is not bad, and a CLI is not always better. The right choice depends on the problem: who uses the tool, where the assistant runs, and what it should be allowed to do.
 
-**Use MCP when:**
+### Use MCP when
 
-- **The assistant has no shell**, such as a chat app in a browser or on a phone.
-- **The users are not developers** and should not have to install or run a command-line tool.
-- **Access must be limited** to a fixed set of operations, and a shell would allow too much.
-- **Many people share one service**, and sign-in and permissions should be managed in one place.
+- **The assistant has no shell**, such as a chat app in a browser or on a phone. *Why:* it cannot run a command, so a CLI is out of reach. MCP gives it a way in.
+- **The users are not developers.** *Why:* they should not have to install a tool, set environment variables or read error output. Someone can set up the server once for all of them.
+- **Access must be limited.** *Why:* a shell can run anything the user can. An MCP server offers only the operations you wrote, so "read these parameters, never change them" can be enforced on the server.
+- **Many people share one service.** *Why:* a central server keeps sign-in, permissions and logs in one place, instead of putting credentials on every laptop.
 
-**Use a CLI, with a skill or a guide, when:**
+### Use a CLI, with a skill or a guide, when
 
-- **The agent already has a shell**, as coding agents usually do.
-- **People, scripts and CI need the same tool**, not only the assistant.
-- **A good CLI already exists**, such as `git` or `aws`. Wrapping it again adds work and no new ability.
-- **The tool is needed only sometimes**, so it should cost nothing in the other sessions.
-- **The output is large**, and can be filtered before the model reads it.
+- **The agent already has a shell**, as coding agents usually do. *Why:* it can run the tool today. A server would add a second way to do the same thing.
+- **People, scripts and CI need the tool too.** *Why:* they cannot easily use an MCP server, but everyone can run a command. You build, fix and document it once.
+- **A good CLI already exists**, such as `git` or `aws`. *Why:* models have usually seen many examples of it, and wrapping it adds work without adding an ability.
+- **The tool is needed only sometimes.** *Why:* instructions loaded on demand cost nothing in the other sessions. Tool descriptions loaded up front cost tokens in all of them.
+- **The output is large.** *Why:* the agent can filter it with a pipe, so only the useful lines reach the model. An MCP result usually goes into the context whole.
 
-**Use both** when the same operations must serve both groups. Then keep the logic in one place and make each interface thin.
+### Use both when
 
-For daps the answers were simple: I am a developer, my agent has a shell, and I use the same tool by hand. That is a CLI problem. If I had to give a support team safe access to a few parameters from a chat app, I would build the MCP server again.
+- **The same operations must serve both groups.** *Why:* neither interface reaches everyone. Keep the logic in one place and make each interface thin, or you will fix every bug twice.
+
+### Why daps is a CLI
+
+I am a developer, my agent has a shell, and I use the same tool by hand. Every one of those answers points to a CLI. If I had to give a support team safe access to a few parameters from a chat app, every answer would change, and I would build the MCP server again.
+
+So the question is not "MCP or CLI?". It is "who needs this, from where, and what should they be allowed to do?". The technology follows from the answer.
