@@ -1,0 +1,63 @@
+.prompt { display: none; }
+
+.js .prompt {
+  display: block;
+  margin-top: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: var(--panel);
+}
+
+#prompt-help { color: var(--muted); font-size: .875rem; }
+kbd { color: var(--value); font: inherit; }
+
+#prompt-log {
+  .entry { margin-top: 1.25rem; }
+  .entry p { margin-top: .15rem; }
+  .typed { color: var(--command); }
+  .error { color: var(--value); }
+  .row { display: grid; grid-template-columns: 13rem 1fr; gap: 0 1rem; }
+}
+
+#prompt-form {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1rem;
+  border-bottom: 1px solid var(--field);
+}
+#prompt-input {
+  flex: 1;
+  min-width: 0;
+  padding: .6rem 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  font-size: 1.125rem;
+  caret-color: var(--count);
+}
+#prompt-form label { font-size: 1.125rem; }
+#prompt-form:focus-within { border-color: var(--count); box-shadow: 0 2px var(--count); }
+
+/* The height is reserved, so completions never move the page */
+.hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0 1.5rem;
+  min-height: 2.75rem;
+  margin-top: .5rem;
+
+  button { padding: .6rem 0; border: 0; background: none; color: var(--path); line-height: 1.55; }
+  button:hover { text-decoration: underline; text-underline-offset: .22em; }
+  .note { padding: .6rem 0; line-height: 1.55; }
+}
+
+@media (max-width: 40rem) {
+  .js .prompt { margin-left: -1rem; margin-right: -1rem; padding: 1rem; border-width: 1px 0; border-radius: 0; }
+  .hints { min-height: 5.5rem; }
+  #prompt-log .row { grid-template-columns: 1fr; }
+  #prompt-log .row + .row { margin-top: .5rem; }
+}

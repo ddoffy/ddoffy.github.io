@@ -1,0 +1,19 @@
+---
+layout: compress
+---
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: 'en' }}">
+<head>
+    {% include head.html %}
+</head>
+<body>
+    <a class="skip" href="#main" lang="en">Skip to content</a>
+    {% include header.html %}
+    <main id="main" class="shell" tabindex="-1">
+        {{ content }}
+    </main>
+    {% unless page.layout == 'home' %}{% include footer.html %}{% endunless %}
+    {% include analytics.html %}
+    {% if page.comments != false %}{% include disqus_comments.html %}{% endif %}
+</body>
+</html>

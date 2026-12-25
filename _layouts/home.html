@@ -1,45 +1,28 @@
 ---
-layout: compress
+layout: base
 ---
-<!DOCTYPE html>
-<!--[if lt IE 7]><html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if (IE 7)&!(IEMobile)]><html class="no-js lt-ie9 lt-ie8"><![endif]-->
-<!--[if (IE 8)&!(IEMobile)]><html class="no-js lt-ie9"><![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="{{ page.lang | default: 'en' }}"><!--<![endif]-->
-<head>
-    {% include head.html %}
-</head>
-<body>
-    {% include nav.html %}
-    <!-- Header -->
-    <header class="header flex" role="banner">
-        <div class="container animated fadeIn">
-            <div class="row">
-                    <a href="{{ site.url }}">
-                        <img src="{{ site.logo }}" alt="{{ site.title }}" class="img-circle zoombtn animated rotateIn">
-                    </a>
-                    <h1 class="title">{{ site.title }}</h1>
-                    <h3 class="title">
-                         <a class="btn btn-danger" href="mailto:{{ site.email }}">
-                         Contact me
-                         </a>
-                    </h3>
-                    <h3 class="title">
-                         <a class="btn zoombtn" href="{{ site.url }}/about/">
-                         About
-                         </a>
-                         <a class="btn zoombtn" href="{{ site.url }}/posts/">
-                         Posts
-                         </a>
-                         <a class="btn zoombtn" href="{{ site.url }}/projects/">
-                         Projects
-                         </a>
-                    </h3>
-                    {% include social-links.html %}
-                    <p class="motto">{{ site.bio }}</p>
-            </div>
-        </div>
-    </header>
-    {% include scripts.html %}
-</body>
-</html>
+<div class="hero">
+    <h1>{{ site.title }}</h1>
+    <p class="motto">{{ site.bio }}</p>
+    <ul class="actions" id="contact">
+        <li><a class="button" href="mailto:{{ site.email }}">Contact me</a></li>
+        {% include social-links.html %}
+    </ul>
+</div>
+{% include prompt.html %}
+<section class="listing" aria-labelledby="projects">
+    <h2 id="projects"><a href="/projects/">/projects</a></h2>
+    <ul>
+        {% for project in site.data.projects %}
+        <li><a href="/projects/#{{ project.name }}">{{ project.name }}</a> <span class="note">{{ project.stack }}</span></li>
+        {% endfor %}
+    </ul>
+</section>
+<section class="listing" aria-labelledby="posts">
+    <h2 id="posts"><a href="/posts/">/posts</a></h2>
+    <ul>
+        {% for post in site.posts limit: 5 %}
+        <li><a href="{{ post.url }}"{% if post.lang %} lang="{{ post.lang }}"{% endif %}>{{ post.title }}</a> <span class="note">{% if post.lang == 'vi' %}<span class="lang-label">Vietnamese</span> {% endif %}<time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time></span></li>
+        {% endfor %}
+    </ul>
+</section>

@@ -1,0 +1,6 @@
+{% assign lines = include.text | escape | newline_to_br | strip_newlines | split: '<br />' %}
+<figure class="demo">
+    <pre tabindex="0" role="region" aria-label="Terminal session: {{ include.name }}"><code>{% for line in lines %}{% assign mark = line | slice: 0, 2 %}{% assign mark3 = line | slice: 0, 8 %}{% if mark == '$ ' %}<span class="ps">$ </span><b>{{ line | slice: 2, 500 }}</b>{% elsif mark3 == '&gt;&gt;' %}<span class="ps">&gt;&gt; </span><b>{{ line | slice: 9, 500 }}</b>{% else %}{{ line }}{% endif %}
+{% endfor %}</code></pre>
+    {% if include.note %}<figcaption>{{ include.note }}</figcaption>{% endif %}
+</figure>

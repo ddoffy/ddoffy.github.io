@@ -6,8 +6,6 @@ description: "Technical Lead: .NET, cloud-native microservices and AI-assisted e
 reading_time: true
 words_per_minute: 200
 logo: "assets/img/mylogo/doffy-logo.webp"
-background: "assets/img/placeholder-big.jpg"
-tiled_bg: false # Set this true if you want to tile your background image, otherwise it will be covered
 locale: en_US
 url: https://ddoffy.org
 
@@ -29,7 +27,7 @@ sass:
 #disqus_shortname:   your-forum-shortname
 
 # Social
-# if you don't have any of social below, comment the line.
+# Leave out any of the lines below that you do not use.
 google:
     #analytics: G-XXXXXXXXXX   # GA4 measurement ID; nothing is rendered while unset
     verify: dc60IV0jlsD1FYGYmPalqJhzQZI38c-mVDUmj9gW1LY
@@ -38,24 +36,7 @@ google:
 #bing-verify:
 email: cuongnsm@gmail.com
 github-url: ddoffy
-#stackoverflow:     123456/username   from a "http://stackoverflow.com/users/123456/username" link
 linkedin: cuongnguyensymanh
-#xing:              username
-#lastfm:            username
-#tumblr:            username
-#medium:            '@username'
-#pinterest:         username
-#foursquare:        username
-#dribbble:          username
-#youtube:           username
-#youtube-channel:   channel
-#soundcloud:        username
-#weibo:             username
-#flickr:            username
-#codepen:           username
-#keybase:           username
-#xmpp:              username@server.com
-#hackernews:        username
 
 # Gems
 plugins:

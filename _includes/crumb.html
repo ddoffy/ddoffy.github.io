@@ -1,0 +1,3 @@
+{% comment %} The command that opens this page in the homepage prompt. Parent paths are links. {% endcomment %}
+{% assign parts = include.path | split: '/' %}
+<p class="crumb" lang="en"><span class="ps" aria-hidden="true">&gt;&gt;</span> <span class="cmd">open</span> {% for part in parts offset: 1 %}{% if forloop.last %}/{{ part }}{% else %}<a href="/{{ part }}/">/{{ part }}</a>{% endif %}{% endfor %}</p>

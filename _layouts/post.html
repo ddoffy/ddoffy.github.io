@@ -1,46 +1,19 @@
 ---
-layout: compress
+layout: base
 ---
-<!DOCTYPE html>
-<!--[if lt IE 7]><html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if (IE 7)&!(IEMobile)]><html class="no-js lt-ie9 lt-ie8"><![endif]-->
-<!--[if (IE 8)&!(IEMobile)]><html class="no-js lt-ie9"><![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="{{ page.lang | default: 'en' }}"><!--<![endif]-->
-<head>
-    {% include head.html %}
-</head>
-<body>
-    {% include nav.html %}
-    <!-- Header -->
-    <header class="header" role="banner">
-        <div class="wrapper animated fadeIn">
-            <div class="content">
-                <div class="post-title {% if page.feature %} feature {% endif %}">
-                    <h1>{{ page.title }}</h1>
-                    <h4>{{ page.date | date_to_string }}</h4>
-                    {% if page.lang == "vi" %}<span class="lang-label" lang="en">Vietnamese</span>{% endif %}
-                    {% if site.reading_time %}
-                    <p class="reading-time">
-                      <i class="fa fa-clock-o"></i>
-                      {% include read-time.html %}
-                    </p><!-- /.entry-reading-time -->
-                    {% endif %}
-                    {% if page.project %}
-                    <a class="btn zoombtn" href="{{site.url}}/projects/">
-                    {% else %}
-                    <a class="btn zoombtn" href="{{site.url}}/posts/">
-                    {% endif %}
-                        <i class="fa fa-chevron-left"></i>
-                    </a>
-                </div>
-                {{ content }}
-                <div class="entry-meta">
-                {% include meta.html %}
-                </div>
-            </div>
-        </div>
-        {% if page.comments and site.disqus_shortname %}<section id="disqus_thread" class="animated fadeInUp"></section><!-- /#disqus_thread -->{% endif %}
-    </header>
-    {% include scripts.html %}
-</body>
-</html>
+<article class="columns">
+    <div class="rail" lang="en">
+        {% assign crumb = page.url | prepend: '/posts' %}{% if page.project %}{% assign crumb = page.url | prepend: '/projects' %}{% endif %}
+        {% include crumb.html path=crumb %}
+        <p><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date_to_string }}</time></p>
+        {% if site.reading_time %}<p class="reading-time">{% include read-time.html %}</p>{% endif %}
+        {% if page.lang == 'vi' %}<p><span class="lang-label">Vietnamese</span></p>{% endif %}
+    </div>
+    <div class="body">
+        {% if page.feature %}<img class="feature" src="{{ page.feature }}" alt="">{% endif %}
+        <h1>{{ page.title }}</h1>
+        <div class="prose">{{ content }}</div>
+        {% include meta.html %}
+        {% include comments-slot.html %}
+    </div>
+</article>

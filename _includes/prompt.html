@@ -1,0 +1,20 @@
+{% comment %} Shown only when JavaScript runs. Everything it opens is also a normal link on the page. {% endcomment %}
+<section class="prompt" aria-label="Command prompt">
+    <p id="prompt-help">Type a command or a path and use <kbd>Tab</kbd> for completion, or pick one below. <kbd>Esc</kbd> leaves the prompt.</p>
+    <div id="prompt-log" role="log" aria-label="Command output"></div>
+    <form id="prompt-form" autocomplete="off">
+        <label for="prompt-input"><span class="ps" aria-hidden="true">&gt;&gt;</span><span class="sr">Command</span></label>
+        <input id="prompt-input" type="text" aria-describedby="prompt-help" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go">
+    </form>
+    <div id="prompt-hints" class="hints" role="group" aria-label="Completions">{% assign names = 'about clear contact help open posts projects theme' | split: ' ' %}{% for name in names %}<button type="button" tabindex="-1">{{ name }}</button>{% endfor %}</div>
+    <p id="prompt-status" class="sr" role="status"></p>
+    {% capture paths %}[
+        {"path": "/about", "url": "/about/", "title": "About"},
+        {"path": "/posts", "url": "/posts/", "title": "All posts"},
+        {% for post in site.posts %}{"path": {{ post.url | prepend: '/posts' | append: '|' | remove: '/|' | remove: '|' | jsonify }}, "url": {{ post.url | jsonify }}, "title": {{ post.title | jsonify }}, "note": {{ post.date | date: '%Y-%m-%d' | jsonify }}, "lang": {{ post.lang | default: 'en' | jsonify }}},
+        {% endfor %}{"path": "/projects", "url": "/projects/", "title": "Projects"},
+        {% for project in site.data.projects %}{"path": {{ project.name | prepend: '/projects/' | jsonify }}, "url": {{ project.name | prepend: '/projects/#' | jsonify }}, "title": {{ project.name | jsonify }}, "note": {{ project.stack | jsonify }}, "text": {{ project.description | jsonify }}},
+        {% endfor %}{"path": "/tags", "url": "/tags/", "title": "Tags"}
+    ]{% endcapture %}
+    <script type="application/json" id="prompt-paths">{{ paths | replace: '<', '\u003c' }}</script>
+</section>

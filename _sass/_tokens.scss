@@ -1,0 +1,76 @@
+/*
+ * Colour roles follow the daps source: paths are cyan, commands blue,
+ * counts yellow, keys green and values red.
+ */
+@mixin light {
+  color-scheme: light;
+  --bg: #f3f5f8;
+  --panel: #ffffff;
+  --rule: #cbd3de;
+  --field: #758396;
+  --text: #1b2430;
+  --muted: #536073;
+  --path: #0b6178;
+  --command: #2b55a6;
+  --count: #7d5700;
+  --key: #38691c;
+  --value: #ab332b;
+  --button: #f2c85b;
+  --button-text: #1b2430;
+  --button-edge: #8a6200;
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --bg: #12161d;
+  --panel: #1a202a;
+  --rule: #323c4b;
+  --field: #6f7d92;
+  --text: #dde2ea;
+  --muted: #9ba7b8;
+  --path: #7fc8db;
+  --command: #96b6f2;
+  --count: #e8c46c;
+  --key: #a9cb8a;
+  --value: #f09a90;
+  --button: #e8c46c;
+  --button-text: #12161d;
+  --button-edge: #e8c46c;
+}
+
+:root {
+  @include light;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sans: "Fira Sans", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include dark; }
+}
+
+:root[data-theme="dark"] { @include dark; }
+
+/* Subsets: Latin, Vietnamese, punctuation. Licences are next to the files. */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("/assets/fonts/FiraSans-Regular.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("/assets/fonts/FiraSans-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fira Sans";
+  src: url("/assets/fonts/FiraSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}

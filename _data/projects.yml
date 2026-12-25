@@ -1,17 +1,64 @@
 # Projects shown on /projects/, in this order.
 # Public repositories only.
+#
+# demo is a real terminal session, pasted unedited. Lines that start with
+# "$ " or ">> " are shown as typed input. demo_note says how it was recorded.
 
 - name: daps
   url: https://github.com/ddoffy/daps
   stack: Rust
   description: "A command-line tool for AWS Systems Manager Parameter Store and Secrets Manager. Browse parameters in an interactive prompt with tab completion and fuzzy search, or run single commands from scripts. Locally cached values are encrypted with AES-256."
+  demo_note: "daps 0.2.0, offline, with made-up parameters. The lists under /shop/ and /shop/prod/ are what Tab printed."
+  demo: |
+    $ daps
+    AWS Parameter Store CLI
+    Base path: /  |  5 parameters cached
+    Type a parameter path and use Tab for completion
+    Type 'exit' to quit
+    >> /shop/
+    /shop/prod     /shop/staging
+    >> /shop/prod/
+    /shop/prod/cache_url  /shop/prod/db         /shop/prod/log_level
+    >> /shop/prod/db
+    Found value for /shop/prod/db: Host=db.example.com;Port=5432;Database=shop;Username=app
+    >> parse-db
+    ── DB connection from: /shop/prod/db
+      Host:        db.example.com
+      Port:        5432
+      Database:    shop
+      Username:    app
+    ─────────────────────────────────────────────
+    >> exit
 
 - name: dup-cli
   url: https://github.com/ddoffy/dup-cli
   stack: Rust
   description: "A command-line tool that uploads files and whole folders to an HTTP endpoint in parallel. Published on crates.io: cargo install dup-cli."
+  demo_note: "dup-cli 0.1.7 sending four files to a local test server that takes one second to answer each upload. They ran in parallel, so the total is one second."
+  demo: |
+    $ dup-cli --host http://localhost:9000/upload release
+    /srv/release is a directory
+    Starting upload of /srv/release/windows.zip [2.48MB]
+    Starting upload of /srv/release/checksums.txt [312B]
+    Starting upload of /srv/release/linux.tar.gz [2.29MB]
+    Starting upload of /srv/release/macos.tar.gz [2.15MB]
+    [1s][/srv/release/checksums.txt][312B] - Download: http://localhost:9000/files/checksums.txt
+    [1s][/srv/release/windows.zip][2.48MB] - Download: http://localhost:9000/files/windows.zip
+    [1s][/srv/release/macos.tar.gz][2.15MB] - Download: http://localhost:9000/files/macos.tar.gz
+    [1s][/srv/release/linux.tar.gz][2.29MB] - Download: http://localhost:9000/files/linux.tar.gz
+    Total time: 1s
+    Total size: 6.91MB
+    Average speed: 6.91MB/s
 
 - name: id-photo-grid
   url: https://github.com/ddoffy/id-photo-grid
   stack: Python, FastAPI
   description: "Lays out ID photos in a grid for printing, with a choice of paper size, photo size and resolution. Works as a command-line tool, a REST API or a web page. The README is in Vietnamese."
+  demo_note: "Run on a generated image. The last command asks the REST API how many 3 x 4 cm photos fit on an A4 sheet."
+  demo: |
+    $ python id_photo_grid.py portrait.jpg -o sheet.jpg
+    Saved sheet.jpg (2400x3600 px @ 600 DPI)
+    $ python id_photo_grid.py portrait.jpg -o sheet.png --sheet a4 --photo 3x4cm --dpi 300
+    Saved sheet.png (2480x3508 px @ 300 DPI)
+    $ curl -s "localhost:8000/api/layout?sheet=a4&photo=3x4cm&dpi=300" | jq -c "{cols, rows, total_photos}"
+    {"cols":6,"rows":7,"total_photos":42}
