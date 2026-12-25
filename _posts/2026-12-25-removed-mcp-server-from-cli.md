@@ -32,8 +32,6 @@ Behind that line were three practical reasons:
 
 What works better for me is a skill, a short instruction file the agent loads only when it needs it, combined with native or custom CLIs. Once daps had subcommands, an agent with a shell could already do everything the server offered.
 
-These are my observations from daily use, not a benchmark.
-
 Agents still needed to learn how to use the tool, so in November I added `daps guide`. It prints a short reference that needs no AWS access. Its first line carries a hash of the content, and an agent that already holds that hash can ask again:
 
 ```sh
@@ -41,6 +39,23 @@ daps guide --if-changed <hash>
 ```
 
 If nothing changed, it gets one line back instead of the whole guide.
+
+## What it costs in tokens
+
+I measured this in December 2026 with Claude Code. I sent the same short prompt to an agent that already had a shell, and counted the extra input tokens each addition caused.
+
+| Added to the context | Extra tokens |
+|---|---|
+| The old daps MCP server, 6 tools | 734 |
+| `daps guide`, the full text | 1,054 |
+| `daps guide --if-changed`, nothing new | 29 |
+| GitHub's official MCP server, 48 tools | 21,266 |
+
+For daps alone, MCP was not expensive. Its tool list was even smaller than the guide, although the guide also covers commands the server never had. The difference is when you pay. The server's 734 tokens are there in every session, even if I never touch AWS. The guide costs nothing until the agent needs it. By these numbers, the guide uses fewer tokens if fewer than about 70% of sessions use daps.
+
+The real cost comes from adding servers up. One large server with its default tools took more than 21,000 tokens before I had asked it anything.
+
+Three runs of each gave identical counts, and Claude Sonnet 5.6 and Claude Opus 5.6 showed the same differences. Some assistants now load tool descriptions only when needed, which shrinks this cost. I did not measure the other two reasons, confusion and resources: those are my experience from daily use.
 
 ## The trade-offs
 
