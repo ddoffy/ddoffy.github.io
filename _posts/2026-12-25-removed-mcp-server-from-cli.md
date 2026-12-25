@@ -40,6 +40,8 @@ daps guide --if-changed <hash>
 
 If nothing changed, it gets one line back instead of the whole guide.
 
+In December I added [a short skill for daps](https://github.com/ddoffy/daps/blob/main/skills/daps/SKILL.md). It holds the daily commands and the safety rules, and points to the guide for everything else. An agent that has the skill rarely needs the guide. I keep both because the guide ships inside the program, so it always matches the installed version. A copied skill can go out of date.
+
 ## What it costs in tokens
 
 I measured this in December 2026 with Claude Code. I sent the same short prompt to an agent that already had a shell, and counted the extra input tokens each addition caused.
@@ -47,19 +49,23 @@ I measured this in December 2026 with Claude Code. I sent the same short prompt 
 | Added to the context | Extra tokens |
 |---|---|
 | The old daps MCP server, 6 tools | 734 |
+| The daps skill, installed but not used | 42 |
+| The daps skill, when used | 335 |
 | `daps guide`, the full text | 1,054 |
 | `daps guide --if-changed`, nothing new | 29 |
 | GitHub's official MCP server, 48 tools | 21,266 |
 
-For daps alone, MCP was not expensive. Its tool list was even smaller than the guide, although the guide also covers commands the server never had. The difference is when you pay. The server's 734 tokens are there in every session, even if I never touch AWS. The guide costs nothing until the agent needs it. By these numbers, the guide uses fewer tokens if fewer than about 70% of sessions use daps.
+For daps alone, MCP was not expensive. Its tool list was even smaller than the full guide. But its 734 tokens are there in every session, even if I never touch AWS. The skill costs 42 in those sessions, and 335 when the agent uses daps, so it is cheaper in both cases.
 
 The real cost comes from adding servers up. One large server with its default tools took more than 21,000 tokens before I had asked it anything.
+
+The skill was measured in an agent that already had skills switched on. That support has a cost of its own, which is not in the table. The commands and their results are not counted either.
 
 Three runs of each gave identical counts, and Claude Sonnet 5.6 and Claude Opus 5.6 showed the same differences. Some assistants now load tool descriptions only when needed, which shrinks this cost. I did not measure the other two reasons, confusion and resources: those are my experience from daily use.
 
 ## The trade-offs
 
-- **An MCP server describes its tools to the client.** With a CLI, the agent has to be told to run `daps guide` first.
+- **An MCP server describes its tools to the client.** With a CLI, a skill or a person has to tell the agent how to use it.
 - **A CLI needs shell access.** An assistant that cannot run commands cannot use daps at all. For those, MCP is still the right answer.
 - **Output is now an interface.** `gets` and `search` print tab-separated lines, and failures go to standard error with a non-zero exit code. Changing that would break callers.
 
