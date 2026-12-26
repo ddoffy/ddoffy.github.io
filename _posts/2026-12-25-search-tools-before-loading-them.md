@@ -1,106 +1,111 @@
 ---
 layout: post
-title: "Let the agent search for tools instead of reading them all"
+title: "Add a search tool to your MCP server"
 date: 2026-12-25 18:00:00 -0600
 category: technology
 author: D. Doffy
 tags: [ai, mcp, agents, tokens]
-description: "One MCP server put 21,266 tokens in front of my request. With tool search it was 1,866. What I measured, and when it is not worth it."
+description: "GitHub's MCP server puts 48 tools and 21,266 tokens in front of every request. Behind a search tool it was 2 tools and 227 tokens. How it works, and what it costs you."
 ---
 
-Connect an AI agent to a few tool servers and it starts every session by reading. It reads the name, description and parameters of every tool, and all of that comes before your request. Most of those tools will not be used.
+An MCP server normally hands the agent its whole tool list at the start of a session: every name, description and parameter. All of that comes before your request, and most of it will not be used.
 
-There is a better order: read the request first, then look for the tool.
+On the command line we do not work that way. To find out what a tool supports, I do not read its whole manual. I search it with `rg` or `grep`, and read only the part that matches.
+
+An MCP server can offer the same thing. Instead of listing all its tools, it lists two: one to search, and one to call what the search found.
 
 ## The problem
 
-Tool definitions sit at the start of the model's context, ahead of your message. They are sent again with every request in the session. Caching makes the repeats cheaper, but they still take up space.
-
-I measured GitHub's official MCP server, which has 48 tools. It added **21,266 tokens** before I had asked for anything.
+I measured GitHub's official MCP server, which has 48 tools. It added **21,266 tokens** before I had asked for anything. Tool definitions are sent again with every request in the session. Caching makes the repeats cheaper, but they still take up space.
 
 Size is not the only cost. [Anthropic's documentation](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) says that Claude gets worse at picking the right tool once there are more than 30 to 50 to choose from.
 
 ## The idea
 
-Give the agent one extra tool, whose only job is to find other tools:
+The server shows the agent only these:
 
-1. The agent starts with the search tool and little else.
-2. It reads your request.
-3. It searches for a tool that fits.
-4. Only the matching definitions are loaded.
-5. It calls the tool.
+- `search_tools(query)` returns the few tools that match, with their descriptions and parameters.
+- `call_tool(name, arguments)` runs one of them.
 
-We already work this way on the command line. To find out what a tool supports, I do not read its whole manual. I search it with `rg` or `grep`, and read only the part that matches.
+A session then goes like this:
+
+1. The agent reads your request: "list the open issues".
+2. It calls `search_tools` with "list issues".
+3. It gets back three matching tools instead of 48.
+4. It calls `call_tool` with `list_issues` and the right arguments.
+
+## How to build it
+
+The search does not need to be clever. This one counts matching words, and gives more weight to the tool's name:
+
+```python
+def search_tools(query, limit=3):
+    words = re.findall(r"[a-z0-9]+", query.lower())
+
+    def score(tool):
+        name = tool["name"].lower()
+        text = tool.get("description", "").lower()
+        return sum(3 * (w in name) + (w in text) for w in words)
+
+    hits = [t for t in catalog.values() if score(t) > 0]
+    return sorted(hits, key=score, reverse=True)[:limit]
+
+
+def call_tool(name, arguments):
+    if name not in catalog:
+        return error("Unknown tool. Use search_tools first.")
+    return run(name, arguments)
+```
+
+`catalog` holds the full tool definitions, and `run` is whatever your server already does to run a tool.
+
+You do not have to own the server. I put these two tools in a small Python program that starts GitHub's server, reads its tool list, and passes the calls through. GitHub's server did not change.
 
 ## What I measured
 
-I used Claude Code in December 2026, with the same GitHub server, and switched tool search off and on. First, a prompt that needs no tool at all:
+I used Claude Code in December 2026. First, a prompt that needs no tool at all:
 
 | Setup | Extra tokens |
 |---|---|
-| All 48 tools loaded | 21,266 |
-| Tool search | 1,866 |
+| All 48 tools listed | 21,266 |
+| Search built into the client | 1,866 |
+| Search added to the server | 227 |
 
-That is 91% less. It is not zero, because the agent still has to know what it can search for.
+The middle row is Claude Code's own tool search, which I switch with the `ENABLE_TOOL_SEARCH` environment variable. It keeps the server as it is, and loads full definitions only when needed.
 
 Then a task that needs one tool: list the open issues of a repository.
 
-| Whole task | All loaded | Tool search |
-|---|---|---|
-| Requests to the model | 2 | 3 |
-| Input tokens, all requests added up | 44,727 | 10,807 |
-| Time | about 1.8 s | about 2.4 s |
+| Setup | Requests | Input tokens, added up | Time |
+|---|---|---|---|
+| All 48 tools listed | 2 | 44,727 | 1.8 s |
+| Search in the client | 3 | 10,807 | 2.4 s |
+| Search in the server | 3 | about 7,200 | 2.4 s |
 
-Tool search needed one more request, and was about half a second slower. It still used 76% fewer input tokens.
+Searching needs one more request, and took about half a second longer. Search in the server still used about 84% fewer input tokens than listing everything.
 
-These are the Claude Sonnet 5.6 numbers, and three runs gave identical token counts. Claude Opus 5.6 also saved 91% and 76%. Three limits to keep in mind:
+These are averages of three runs with Claude Sonnet 5.6. Claude Opus 5.6 saved about the same. With search in the server, both models found and called the right tool in all six runs. The limits:
 
-- I gave the server no real GitHub access, so the call itself failed. A real answer would add its own tokens to both columns.
-- The token totals include cached tokens, which are billed at a lower price. Do not read 76% as the saving on your bill.
-- I tested one simple task. I did not measure whether the agent picks better tools.
+- I gave GitHub's server no real access, so the call itself failed. A real answer would add its own tokens to every row.
+- The totals include cached tokens, which are billed at a lower price. Do not read 84% as the saving on your bill.
+- It was one simple task. A vague request could need several searches, or miss the right tool.
 
-## How to add it to your own agent
+## What you give up
 
-With the Claude API, add the search tool and mark the others with `defer_loading`:
+- **Permissions get blurry.** *Why:* the client sees only `call_tool`. If you allow it once for reading issues, you may also have allowed deleting files. Split it into `call_read_tool` and `call_write_tool`, and let the server refuse a write sent to the wrong one.
+- **The client can no longer check the arguments.** *Why:* it does not know the real tool's parameters. The server must check them and return a clear error.
+- **A tool the search cannot find does not exist.** *Why:* the agent sees no list to fall back on. Use the words your users use: if they say "ticket" and the tool only says "issue", it may be missed.
 
-```python
-tools = [
-    {"type": "tool_search_tool_bm25_20251119", "name": "tool_search_tool_bm25"},
-    {
-        "name": "list_issues",
-        "description": "List the issues of a GitHub repository",
-        "input_schema": {
-            "type": "object",
-            "properties": {"repo": {"type": "string"}},
-            "required": ["repo"],
-        },
-        "defer_loading": True,
-    },
-    # ...the other tools, also deferred
-]
-```
+## When to use it
 
-You still send every definition to the API. The API keeps the deferred ones out of the model's context until a search finds them. You can also write the search yourself, for example with embeddings.
+**Add search to the server when** it has many tools, each session uses only a few, and people connect with different clients. *Why:* the saving is large, and it works even if the client has no tool search.
 
-Claude Code has this built in. The `ENABLE_TOOL_SEARCH` environment variable turns it on or off.
+**Use the client's search when** it has one. *Why:* there is nothing to build, and the client still sees each real tool, so permissions stay clear. The Claude API offers it too, through `defer_loading`.
 
-## Descriptions now matter more
-
-A tool that the search cannot find does not exist for the agent. So:
-
-- **Use the words your users use.** *Why:* the search matches names, descriptions and parameters. If people say "ticket" and the tool only says "issue", it may be missed.
-- **Give related tools the same prefix**, such as `github_`. *Why:* one search then finds the whole group.
-- **Keep the three to five most used tools loaded.** *Why:* searching for something you need every time is a wasted step.
-
-## When not to use it
-
-- **You have fewer than about ten tools.** *Why:* there is little to save. The old MCP server in my own CLI had 6 tools and cost 734 tokens, less than the 1,866 that tool search still used here.
-- **Every request uses most of the tools.** *Why:* you load them all anyway, and pay for the search too.
-- **Half a second matters more than tokens.** *Why:* the search is an extra step before the first tool call.
+**Do neither when** you have fewer than about ten tools, or use most of them every time. *Why:* there is little to save, and every task pays for the extra step. The old MCP server in my own CLI had 6 tools and cost 734 tokens. I would not add search to that.
 
 ## The same habit with a CLI
 
-An agent with a shell can do this today, with no special feature. [daps](https://github.com/ddoffy/daps), my CLI for AWS parameters, has a guide for agents. To see what it can do with secrets:
+An agent with a shell can do this with no extra server. [daps](https://github.com/ddoffy/daps), my CLI for AWS parameters, has a guide for agents. To see what it can do with secrets:
 
 ```sh
 daps guide | rg -i secret
