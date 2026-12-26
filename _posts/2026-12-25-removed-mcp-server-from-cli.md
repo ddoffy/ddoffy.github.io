@@ -87,7 +87,7 @@ MCP is not bad, and a CLI is not always better. The right choice depends on the 
 | Many people share one service | MCP | Sign-in, permissions and logs stay in one place |
 | The agent already has a shell | CLI | It can run the tool today |
 | People, scripts and CI need it too | CLI | You build, fix and document it once |
-| A good CLI already exists | CLI | Wrapping it adds work, not ability |
+| A good CLI already exists | CLI | A wrapper must add something to be worth it |
 | The tool is needed only sometimes | CLI | It costs no tokens in other sessions |
 | The output is large | CLI | The agent can filter it before reading |
 | Both groups need the same operations | Both | Neither interface reaches everyone |
@@ -105,13 +105,32 @@ The reasons in more detail:
 
 - **The agent already has a shell**, as coding agents usually do. *Why:* it can run the tool today. A server would add a second way to do the same thing.
 - **People, scripts and CI need the tool too.** *Why:* they cannot easily use an MCP server, but everyone can run a command. You build, fix and document it once.
-- **A good CLI already exists**, such as `git` or `aws`. *Why:* models have usually seen many examples of it, and wrapping it adds work without adding an ability.
+- **A good CLI already exists**, such as `git` or `aws`. *Why:* models have usually seen many examples of it. Wrap it only if you can name what the wrapper adds.
 - **The tool is needed only sometimes.** *Why:* instructions loaded on demand cost nothing in the other sessions. Tool descriptions loaded up front cost tokens in all of them.
 - **The output is large.** *Why:* the agent can filter it with a pipe, so only the useful lines reach the model. An MCP result usually goes into the context whole.
 
 ### Use both when
 
 - **The same operations must serve both groups.** *Why:* neither interface reaches everyone. Keep the logic in one place and make each interface thin, or you will fix every bug twice.
+
+### Why not just use the AWS CLI?
+
+By my own rule, daps needs a reason to exist, because `aws` can already read and write parameters. For one known parameter, it is enough:
+
+```sh
+aws ssm get-parameter --name /app/prod/db --with-decryption \
+  --query Parameter.Value --output text
+```
+
+The daps version is `daps get /app/prod/db`. Shorter is pleasant, but it is not a good enough reason. These are:
+
+- **I often do not know the path.** I started daps to explore parameters by pressing Tab, one level at a time. It also has fuzzy search over the names.
+- **Searching should not call AWS every time.** daps searches an encrypted local cache. `daps get` still asks AWS, so the value is current.
+- **The defaults suit the job.** daps decrypts the value and prints only that. With the AWS CLI, a person or an agent has to remember the right flags each time.
+
+The cache has a price: it can be out of date, and it puts encrypted copies of secrets on my disk. That is where I made the mistake described above.
+
+If your agent only reads a few parameters whose names it knows, use the AWS CLI and skip daps. daps covers only Parameter Store and Secrets Manager, so it does not replace the AWS CLI for anything else.
 
 ### Why daps is a CLI
 
