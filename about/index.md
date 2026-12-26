@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Introduction
+title: About
 tags: [about, cuongnsm, blogs, doffy, cuong]
 date: 2019-01-01
 comments: false
@@ -19,25 +19,29 @@ comments: false
 
 ---
 
-## Professional Summary
+## In Short
 
-With 10 years of experience, I deliver .NET and cloud-native microservices platforms for international clients in the US, Singapore, Japan and Malaysia. I have led teams of up to ~15 engineers across application, data and DevOps, working directly with clients and external vendors. My work spans requirements, architecture, delivery and mentoring.
-
-I use Claude (and, before it, GitHub Copilot) in my daily engineering work, and I build custom CLIs and MCP servers to automate workflows that built-in tools cannot reach. Outside .NET, I enjoy **Rust** and **Golang** for tooling and personal projects.
-
-My philosophy, inspired by Wang Yangming’s insight—"rectifying the mind to extend true knowledge"—guides me towards constant learning, thoughtful introspection, and ethical practice in all professional endeavors.
+- Led about 15 engineers across three teams: Application, Data and DevOps.
+- Led the move of a platform from on-premises to AWS, and of its business logic from legacy stored procedures into .NET Core services. The recurring production incident calls stopped.
+- 10 years delivering .NET and cloud-native platforms for international clients in the US, Singapore, Japan and Malaysia, working directly with clients and vendors.
 
 ---
 
-## Core Competencies
+## How I Work with AI
 
-- **Core:** C#/.NET Core, ASP.NET (Web API, MVC), React, Angular, TypeScript/JavaScript, SQL
-- **Data & Messaging:** MS SQL Server, PostgreSQL, Redis, Entity Framework, RabbitMQ, Hangfire
-- **Cloud & DevOps:** AWS, Docker, Azure DevOps, Git, ELK Stack
-- **Architecture & Practices:** Microservices, Clean Architecture, SOLID, Agile/Scrum
-- **AI-Assisted Development:** Claude (2026 – Present), GitHub Copilot (2025); custom CLIs and MCP servers
-- **Platforms:** macOS, Linux (cross-platform .NET Core development with Docker); Neovim user
-- **Additional:** Python, Node.js, Golang, Rust, VueJS, MySQL, MongoDB
+I use Claude in my daily engineering work, and used GitHub Copilot before it. I automate workflows with skills, custom CLIs, and MCP where it fits. I choose between them by the problem, not the technology: [I built an MCP server into my CLI, then deleted it](/removed-mcp-server-from-cli/) explains how, with measurements.
+
+[daps](/projects/#daps), my Rust CLI for AWS Parameter Store and Secrets Manager, is one example. It comes with a skill for AI agents.
+
+---
+
+## Core Skills
+
+- **.NET:** C#, .NET Core, ASP.NET (Web API, MVC), Entity Framework
+- **Architecture:** Microservices, Clean Architecture, monolith migration
+- **Cloud & DevOps:** AWS, Docker, Azure DevOps, ELK Stack
+- **Data & Messaging:** MS SQL Server, PostgreSQL, Redis, RabbitMQ
+- **Also worked with:** React, Angular, TypeScript, Rust, Golang, Python
 
 ---
 
@@ -48,7 +52,7 @@ My philosophy, inspired by Wang Yangming’s insight—"rectifying the mind to e
 
 Technical leader on international client projects, from architecture to delivery.
 
-- **Automotive client, US (2024 – Present):** built backend microservices for a multi-tenant vehicle remarketing platform and contributed to its migration from a legacy monolith; automate engineering workflows with Claude.
+- **Automotive client, US (2024 – Present):** built backend microservices for a multi-tenant platform and contributed to its migration from a legacy monolith; automate engineering workflows with Claude.
 - **Automotive client, International (2022 – 2023), Technical Solution Lead:** led ~15 engineers across three teams (Application, Data, DevOps); delivered a pay-per-call third-party API and consumer web products; moved business logic from legacy stored procedures into .NET Core services and migrated the platform from on-premises to AWS, eliminating recurring production incident calls; automated the data ETL pipeline.
 - **FinTech client, Singapore (2020 – 2021), Technical Lead:** led 7 developers in Vietnam on the accounting domain of an investment platform, working directly with the client and other vendors.
 - **Energy client, Japan (2019 – 2020), Senior Developer:** multi-tenant energy platform for the Japanese market.
@@ -61,7 +65,7 @@ Technical leader on international client projects, from architecture to delivery
 
 ---
 
-## Education & Certifications
+## Education & Training
 
 - **Bachelor of Engineering in Software Engineering** (2012 – 2017)  
   Vietnam National University Ho Chi Minh City – University of Information Technology
