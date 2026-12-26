@@ -24,8 +24,8 @@ sass:
     sass_dir: _sass
     style: compressed
 
-# Comments (Remark42). While this line is commented out, no page shows or loads comments.
-#remark42_host: https://comments.ddoffy.org
+# Comments (Remark42). Comment out the next line to hide comments on every page.
+remark42_host: https://comments.ddoffy.org
 
 # Social
 # Leave out any of the lines below that you do not use.
