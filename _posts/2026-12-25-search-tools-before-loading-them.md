@@ -105,7 +105,7 @@ These are averages of three runs with Claude Sonnet 5.6. Claude Opus 5.6 saved a
 
 ## The same habit with a CLI
 
-An agent with a shell can do this with no extra server. [daps](https://github.com/ddoffy/daps), my CLI for AWS parameters, has a guide for agents. To see what it can do with secrets:
+An agent with a shell can do this with no extra server. [daps](https://github.com/ddoffy/daps), my CLI for AWS parameters, has a guide for agents. To see what it can do with secrets, in version 0.2.0:
 
 ```sh
 daps guide | rg -i secret
@@ -116,9 +116,17 @@ daps guide | rg -i secret
 | The full guide | 1,054 |
 | Only the matching lines | 184 |
 
-That is 83% less, but there is a catch. The result includes `secret-set`, which changes a secret in AWS. It does not include the heading above it, which says to confirm with the user first. A search returns the lines that match, not the warnings around them.
+That is 83% less, but there was a catch. The result included `secret-set`, which changes a secret in AWS. It did not include the heading above it, which said to confirm with the user first. A search returns the lines that match, not the warnings around them.
 
-So search to find the command, then read its section before running anything that changes data. If you write the tool, put the warning on the same line as the command.
+I fixed that in version 0.2.1. Each command that changes AWS now carries its own warning:
+
+```
+secret-set NAME [VALUE]   [ASK USER FIRST] update an existing secret
+```
+
+The same search now costs 206 tokens instead of 184. A test fails if one of those lines loses its warning.
+
+So if you write a tool, put the warning on the same line as the command. If you use someone else's, search to find the command, then read its section before running anything that changes data. A warning is still only text: to be safe, give the agent credentials that can only read.
 
 A skill follows the same idea: the agent sees a short description, and reads the rest only when needed. That is one reason [I replaced the MCP server in my CLI](/removed-mcp-server-from-cli/).
 
