@@ -61,7 +61,7 @@ The real cost comes from adding servers up. One large server with its default to
 
 The skill was measured in an agent that already had skills switched on. That support has a cost of its own, which is not in the table. The commands and their results are not counted either.
 
-Three runs of each gave identical counts, and Claude Sonnet 5.6 and Claude Opus 5.6 showed the same differences. Some assistants now load tool descriptions only when needed, which shrinks this cost. I did not measure the other two reasons, confusion and resources: those are my experience from daily use.
+Three runs of each gave identical counts, and Claude Sonnet 5.6 and Claude Opus 5.6 showed the same differences. The MCP servers were measured with all their tools loaded up front. Some assistants can load tool descriptions only when needed, which shrinks this cost: [I measured that separately](/search-tools-before-loading-them/). I did not measure the other two reasons, confusion and resources: those are my experience from daily use.
 
 ## The trade-offs
 
