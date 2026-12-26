@@ -59,7 +59,7 @@ def call_tool(name, arguments):
 
 `catalog` holds the full tool definitions, and `run` is whatever your server already does to run a tool.
 
-You do not have to own the server. I put these two tools in a small Python program that starts GitHub's server, reads its tool list, and passes the calls through. GitHub's server did not change.
+You do not have to own the server. I put these two tools in a small Python program that starts GitHub's server, reads its tool list, and passes the calls through. GitHub's server did not change. [The code is on GitHub](https://github.com/ddoffy/mcp-tool-search), with the benchmark behind the numbers below. It is test code, not a finished product.
 
 ## What I measured
 
