@@ -3,7 +3,7 @@
     @include light;
     --bg: #ffffff;
   }
-  .top nav, .theme-toggle, .skip, .js .prompt, .crumb, .reading-time, .entry-meta, body > footer, #disqus_thread { display: none; }
+  .top nav, .theme-toggle, .skip, .js .prompt, .crumb, .reading-time, .entry-meta, body > footer, .comments { display: none; }
   .shell, .body { max-width: none; padding: 0; }
   .columns, .listing { display: block; }
   .demo pre, .prose pre { white-space: pre-wrap; }

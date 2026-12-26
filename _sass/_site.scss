@@ -163,7 +163,14 @@ figure.half figcaption, figure.third figcaption { grid-column: 1 / -1; }
   p { color: var(--muted); }
   ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; padding: 0; list-style: none; }
 }
-#disqus_thread { margin-top: 3rem; }
+.comments {
+  margin-top: 3rem;
+
+  h2 { margin-bottom: 1rem; font-size: 1.1875rem; }
+  .note { margin-top: 1rem; color: var(--muted); font-size: .875rem; }
+}
+/* Server not reachable: only the message shows, not a browser error page */
+#remark42.failed > .note ~ iframe { display: none; }
 
 /* Footer */
 body > footer {
