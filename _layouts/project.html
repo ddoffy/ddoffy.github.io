@@ -8,8 +8,8 @@ layout: base
     <h2>{{ project.name }}</h2>
     <p class="note">{{ project.stack }}</p>
     <p class="summary">{{ project.description }}</p>
-    <p><a href="{{ project.url }}">View {{ project.name }} on GitHub</a></p>
-    {% if project.demo %}{% include demo.html name=project.name text=project.demo note=project.demo_note %}{% endif %}
+    <p><a href="{{ project.url }}">View {{ project.name }} on GitHub</a>{% if project.article %} or <a href="{{ project.article }}">read the article</a>{% endif %}</p>
+    {% if project.demo %}{% include demo.html name=project.name text=project.demo note=project.demo_note table=project.demo_table %}{% endif %}
 </article>
 {% endfor %}
 {% for post in site.posts %}{% if post.project %}

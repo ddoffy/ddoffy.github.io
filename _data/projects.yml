@@ -3,6 +3,7 @@
 #
 # demo is a real terminal session, pasted unedited. Lines that start with
 # "$ " or ">> " are shown as typed input. demo_note says how it was recorded.
+# demo_table: true keeps columns lined up; small screens scroll sideways.
 
 - name: daps
   url: https://github.com/ddoffy/daps
@@ -29,6 +30,21 @@
       Username:    app
     ─────────────────────────────────────────────
     >> exit
+
+- name: mcp-tool-search
+  url: https://github.com/ddoffy/mcp-tool-search
+  article: /search-tools-before-loading-them/
+  stack: Python
+  description: "An experiment that puts a search tool in front of an MCP server, so an AI agent sees two tools instead of the whole list. With GitHub's server, that cut the tokens added before any request from 21,266 to 227. Test code, with the benchmark included."
+  demo_table: true
+  demo_note: "The included benchmark, run on 25 December 2026 against GitHub's MCP server with no network and a dummy token, so the GitHub call itself fails."
+  demo: |
+    $ python3 benchmark.py
+    claude-sonnet-5-6, average of 3 runs
+    setup                  extra, idle  task total  requests  seconds
+    all tools listed             21267       44703       2.0      1.7
+    search in the client          1867       10770       3.0      2.4
+    search in the server           228        7118       3.0      2.2
 
 - name: dup-cli
   url: https://github.com/ddoffy/dup-cli
