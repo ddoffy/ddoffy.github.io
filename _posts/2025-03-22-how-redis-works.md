@@ -36,7 +36,7 @@ The time complexity for search, insertion, and deletion in a skip list is O(log 
 
 ## Skip Lists in Redis
 
-Redis uses skip lists to implement **sorted sets** (data type `zset`). A sorted set is a collection of unique elements, each associated with a score. The elements are stored in order of their scores, allowing efficient range queries and rank-based operations.
+Redis uses skip lists to implement larger **sorted sets** (data type `zset`). Small ones use a more compact format, [covered below](#small-sorted-sets-use-a-listpack). A sorted set is a collection of unique elements, each associated with a score. The elements are stored in order of their scores, allowing efficient range queries and rank-based operations.
 
 ### Why Skip Lists?
 
@@ -47,11 +47,32 @@ Skip lists are chosen for sorted sets in Redis because:
 
 ### Implementation in Redis
 
-In Redis, a sorted set is implemented using two data structures:
+Once a sorted set outgrows the compact format, Redis implements it using two data structures:
 1. **Hash Table**: Maps elements to their scores for O(1) lookups.
 2. **Skip List**: Maintains the elements in sorted order for efficient range queries and rank-based operations.
 
-When you perform an operation on a sorted set, Redis uses the hash table for direct lookups and the skip list for range-based queries. This combination ensures both speed and flexibility.
+When you perform an operation on a sorted set stored this way, Redis uses the hash table for direct lookups and the skip list for range-based queries. This combination ensures both speed and flexibility.
+
+### Small Sorted Sets Use a Listpack
+
+Redis doesn't always use a skip list for sorted sets. In Redis 7, a small one is stored as a **listpack**, a compact format that saves memory. By default, a sorted set stays a listpack while both of these are true:
+
+| Limit | Default | Setting |
+|---|---|---|
+| Number of elements | up to 128 | `zset-max-listpack-entries` |
+| Size of each element | up to 64 bytes | `zset-max-listpack-value` |
+
+Past either limit, Redis converts it to the skip list and hash table described above.
+
+To see which one a key uses, run `OBJECT ENCODING`:
+
+```bash
+ZADD scores 10 "alice"
+OBJECT ENCODING scores
+# Output: "listpack"
+```
+
+For a larger sorted set, the output is `"skiplist"`.
 
 ## String Sets in Redis
 
