@@ -8,7 +8,7 @@ tags: [ai, mcp, agents, tokens]
 description: "GitHub's MCP server puts 48 tools and 21,266 tokens in front of every request. Behind a search tool it was 2 tools and 227 tokens. How it works, and what it costs you."
 ---
 
-An MCP server normally hands the agent its whole tool list at the start of a session: every name, description and parameter. All of that comes before your request, and most of it will not be used.
+An MCP server hands over its whole tool list at the start of a session: every name, description and parameter. Unless the client holds it back, all of that reaches the agent before your request, and most of it will not be used.
 
 On the command line we do not work that way. To find out what a tool supports, I do not read its whole manual. I search it with `rg` or `grep`, and read only the part that matches.
 
@@ -71,7 +71,7 @@ I used Claude Code in December 2026. First, a prompt that needs no tool at all:
 | Search built into the client | 1,866 |
 | Search added to the server | 227 |
 
-The middle row is Claude Code's own tool search, which I switch with the `ENABLE_TOOL_SEARCH` environment variable. It keeps the server as it is, and loads full definitions only when needed.
+The middle row is Claude Code's own tool search. It is on by default; I switched it off for the other rows with the `ENABLE_TOOL_SEARCH` environment variable. It keeps the server as it is, and loads full definitions only when needed.
 
 Then a task that needs one tool: list the open issues of a repository.
 

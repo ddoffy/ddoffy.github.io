@@ -55,13 +55,13 @@ I measured this in December 2026 with Claude Code. I sent the same short prompt 
 | `daps guide --if-changed`, nothing new | 29 |
 | GitHub's official MCP server, 48 tools | 21,266 |
 
-For daps alone, MCP was not expensive. Its tool list was even smaller than the full guide. But its 734 tokens are there in every session, even if I never touch AWS. The skill costs 42 in those sessions, and 335 when the agent uses daps, so it is cheaper in both cases.
+For daps alone, MCP was not expensive. Its tool list was even smaller than the full guide. But its 734 tokens are there in every session, even if I never touch AWS. The skill costs 42 in those sessions, and 335 when the agent uses daps, so it adds less in both cases.
 
 The real cost comes from adding servers up. One large server with its default tools took more than 21,000 tokens before I had asked it anything.
 
-The skill was measured in an agent that already had skills switched on. That support has a cost of its own, which is not in the table. The commands and their results are not counted either.
+The skill was measured in an agent that already had skills switched on. That support has a cost of its own, which is not in the table. In my test it was more than the old server's 734 tokens, but you pay it once for all your skills. The commands and their results are not counted either.
 
-Three runs of each gave identical counts, and Claude Sonnet 5.6 and Claude Opus 5.6 showed the same differences. The MCP servers were measured with all their tools loaded up front. Some assistants can load tool descriptions only when needed, which shrinks this cost: [I measured that separately](/search-tools-before-loading-them/). I did not measure the other two reasons, confusion and resources: those are my experience from daily use.
+Three runs of each gave identical counts, and Claude Sonnet 5.6 and Claude Opus 5.6 showed the same differences. The MCP servers were measured with all their tools loaded up front. Some assistants, including Claude Code by default, load tool descriptions only when needed, which shrinks this cost: [I measured that separately](/search-tools-before-loading-them/). I did not measure the other two reasons, confusion and resources: those are my experience from daily use.
 
 ## The trade-offs
 
@@ -88,7 +88,7 @@ MCP is not bad, and a CLI is not always better. The right choice depends on the 
 | The agent already has a shell | CLI | It can run the tool today |
 | People, scripts and CI need it too | CLI | You build, fix and document it once |
 | A good CLI already exists | CLI | A wrapper must add something to be worth it |
-| The tool is needed only sometimes | CLI | It costs no tokens in other sessions |
+| The tool is needed only sometimes | CLI | It costs few or no tokens in other sessions |
 | The output is large | CLI | The agent can filter it before reading |
 | Both groups need the same operations | Both | Neither interface reaches everyone |
 
@@ -106,7 +106,7 @@ The reasons in more detail:
 - **The agent already has a shell**, as coding agents usually do. *Why:* it can run the tool today. A server would add a second way to do the same thing.
 - **People, scripts and CI need the tool too.** *Why:* they cannot easily use an MCP server, but everyone can run a command. You build, fix and document it once.
 - **A good CLI already exists**, such as `git` or `aws`. *Why:* models have usually seen many examples of it. Wrap it only if you can name what the wrapper adds.
-- **The tool is needed only sometimes.** *Why:* instructions loaded on demand cost nothing in the other sessions. Tool descriptions loaded up front cost tokens in all of them.
+- **The tool is needed only sometimes.** *Why:* instructions loaded on demand cost little or nothing in the other sessions. Tool descriptions loaded up front cost tokens in all of them.
 - **The output is large.** *Why:* the agent can filter it with a pipe, so only the useful lines reach the model. An MCP result usually goes into the context whole.
 
 ### Use both when

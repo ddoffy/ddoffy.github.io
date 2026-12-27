@@ -7,7 +7,7 @@ categories: [philosophy, analysis]
 tags: [thanos, marvel, logic, movies]
 ---
 
-Khán giả toàn cầu đã vỡ òa cảm xúc khi Iron Man đoạt lấy Găng tay Vô cực và búng tay, khép lại một thiên anh hùng ca vĩ đại. Cái thiện đã chiến thắng cái ác, những người hùng đã cứu rỗi vũ trụ. Nhưng nếu gạt bỏ lớp vỏ bọc cảm xúc và nhìn nhận dưới lăng kính tàn khốc của sự sinh tồn, kịch bản *Avengers: Endgame* thực chất là đỉnh cao của sự khiên cưỡng, nơi một vũ trụ vô cảm bị bẻ cong chỉ để phục vụ cho ảo tưởng về "chính nghĩa".
+Khán giả toàn cầu đã vỡ òa cảm xúc khi Iron Man đoạt lấy các Viên đá Vô cực và búng tay, khép lại một thiên anh hùng ca vĩ đại. Cái thiện đã chiến thắng cái ác, những người hùng đã cứu rỗi vũ trụ. Nhưng nếu gạt bỏ lớp vỏ bọc cảm xúc và nhìn nhận dưới lăng kính tàn khốc của sự sinh tồn, kịch bản *Avengers: Endgame* thực chất là đỉnh cao của sự khiên cưỡng, nơi một vũ trụ vô cảm bị bẻ cong chỉ để phục vụ cho ảo tưởng về "chính nghĩa".
 
 ### 1. Ảo tưởng về "Chính nghĩa" và sự lười biếng của kịch bản
 
@@ -17,7 +17,7 @@ Vũ trụ vận hành một cách tàn khốc, vô cảm và hoàn toàn không 
 *   **Thủ thuật xác suất lười biếng:** Đội ngũ biên kịch Marvel đã tự dồn mình vào góc tường khi tạo ra một thế lực quá áp đảo. Thay vì để các nhân vật tìm ra một chiến lược sắc bén để lật ngược thế cờ, họ ném ra con số tỷ lệ "1 trên 14,000,605". Đây là một thủ thuật lười biếng nhằm lấp liếm sự bất lực của cốt truyện. 
 *   **Sự can thiệp thô thiển:** Việc một con chuột vô tình đạp trúng bảng điều khiển lượng tử cứu Ant-Man thoát ra ngoài – khởi nguồn cho toàn bộ công cuộc du hành thời gian – không phải là chiến lược. Đó là sự can thiệp thô thiển của người viết kịch bản, tước đoạt đi tính logic cơ bản nhất để ép buộc phe yếu thế phải chiến thắng.
 
-Họ đã giao vào đầu nhân loại một thông điệp phi logic: Rằng miễn là bạn đại diện cho phe chính nghĩa, vũ trụ (hoặc biên kịch) sẽ tìm cách tạo ra những sự ngẫu nhiên phi lý nhất để giúp bạn chiến thắng.
+Họ đã gieo vào đầu nhân loại một thông điệp phi logic: Rằng miễn là bạn đại diện cho phe chính nghĩa, vũ trụ (hoặc biên kịch) sẽ tìm cách tạo ra những sự ngẫu nhiên phi lý nhất để giúp bạn chiến thắng.
 
 ### 2. Sự ngụy biện của Thanos: Lỗ hổng Toán học và Sinh học
 
@@ -25,7 +25,7 @@ Sự yếu kém của kịch bản Marvel khiến nhiều người lầm tưởn
 
 Hắn nhìn thấy sự mâu thuẫn tàn khốc giữa tài nguyên hữu hạn và nhu cầu vô hạn. Nhưng giải pháp xóa sổ ngẫu nhiên 50% sinh mạng lại bộc lộ sự thiếu hiểu biết trầm trọng về quy luật sinh tồn:
 
-*   **Tăng trưởng theo cấp số nhân:** Dân số không phát triển theo cấp số cộng. Năm 1974, Trái Đất có 4 tỷ người; đến năm 2022, con số này là 8 tỷ. Việc búng tay xóa sổ 50% sinh mạng, thực chất, chỉ đưa dân số Trái Đất lùi lại khoảng 48 năm.
+*   **Dân số sẽ tăng trở lại:** Khi điều kiện sống còn thuận lợi, số sinh mạng bị xóa sổ sẽ dần được bù đắp. Năm 1974, Trái Đất có 4 tỷ người; đến năm 2022, con số này là 8 tỷ. Việc búng tay xóa sổ 50% sinh mạng, thực chất, chỉ đưa dân số Trái Đất lùi lại khoảng 48 năm.
 *   **Một cái chớp mắt của vũ trụ:** Đối với một vũ trụ đã tồn tại hàng tỷ năm, việc "mua" lại được 50 năm bình yên là một sai lầm chiến lược thảm hại. Nó là một con số sai số làm tròn không đáng kể. Khủng hoảng tài nguyên không hề được giải quyết, nó chỉ bị trì hoãn lại một khoảnh khắc vô cùng ngắn ngủi trước khi tái diễn.
 
 ### 3. Sự lãng phí nguồn lực và cái tôi của kẻ cuồng tín
@@ -44,8 +44,8 @@ Sự thật tàn khốc là: Kẻ nắm trong tay nguồn lực vô hạn nhưng
 ---
 ### Glossary
 
-*   **Malthusian Trap:** Bẫy Malthus; lý thuyết kinh tế học cho rằng sự gia tăng dân số sẽ luôn vượt quá khả năng cung cấp tài nguyên/lương thực, tất yếu dẫn đến khủng hoảng, nghèo đói và diệt vong.
+*   **Malthusian Trap:** Bẫy Malthus; lý thuyết cho rằng dân số có xu hướng tăng nhanh hơn nguồn cung lương thực, kéo mức sống trở lại ngưỡng tối thiểu và có thể dẫn đến nạn đói, khủng hoảng.
 *   **Deus ex machina:** Thủ pháp kịch bản lười biếng khi một vấn đề nan giải đột ngột được giải quyết bằng một sự can thiệp ngẫu nhiên, khiên cưỡng từ bên ngoài.
 *   **Plot Armor:** Hào quang nhân vật chính; hiện tượng nhân vật sống sót một cách phi lý qua các tình huống tử hiểm chỉ vì họ là trung tâm của câu chuyện.
-*   **Exponential Growth:** Tăng trưởng theo cấp số nhân; mô hình tăng trưởng mà tốc độ tăng tỷ lệ thuận với kích thước hiện tại, áp dụng cho sự bùng nổ dân số.
+*   **Exponential Growth:** Tăng trưởng theo cấp số nhân; mô hình tăng trưởng mà tốc độ tăng tỷ lệ thuận với kích thước hiện tại. Dân số thế giới từ thập niên 1970 không còn theo mô hình này, vì tỷ lệ tăng đã giảm dần.
 *   **Leverage:** Đòn bẩy; việc sử dụng một nguồn lực, công cụ hoặc vị thế nhỏ để khuếch đại và tạo ra tác động lớn hơn gấp nhiều lần.
