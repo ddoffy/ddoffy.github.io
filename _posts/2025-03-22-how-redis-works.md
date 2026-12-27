@@ -1,6 +1,6 @@
 ---
 layout: post
-title: How redis works
+title: How Redis works
 date: 2025-03-22 14:35
 category: technology
 author: D. Doffy
@@ -12,7 +12,7 @@ Redis is an open-source, in-memory data structure store that is widely used as a
 
 ## What is Redis?
 
-Redis stands for **Remote Dictionary Server**. It stores data in key-value pairs and supports various data structures such as strings, hashes, lists, sets, and sorted sets. Redis operates entirely in memory, which allows it to achieve extremely fast read and write operations.
+Redis stands for **Remote Dictionary Server**. It stores data in key-value pairs and supports various data structures such as strings, hashes, lists, sets, and sorted sets. Redis keeps its whole dataset in memory, which makes reads and writes extremely fast. It can also save the data to disk, so it survives a restart.
 
 ## How Skip Lists Work
 
@@ -24,24 +24,24 @@ A skip list consists of multiple levels of linked lists:
 - The bottom level contains all the elements in sorted order.
 - Higher levels act as "express lanes" to skip over multiple elements, reducing the number of comparisons needed during search operations.
 
-Each element in the skip list has a random chance of being promoted to a higher level. This randomness ensures that the skip list remains balanced on average.
+Each element in the skip list has a random chance of being promoted to a higher level. This randomness keeps the skip list balanced on average, without any rebalancing work.
 
 ### Operations in a Skip List
 
 1. **Search**: Start at the topmost level and move forward until the target element is found or the next element is greater than the target. If the target is not found, move down a level and repeat.
-2. **Insertion**: Insert the element at the bottom level and randomly decide whether to promote it to higher levels.
+2. **Insertion**: Search for the right position, insert the element at the bottom level, and randomly decide whether to promote it to higher levels.
 3. **Deletion**: Remove the element from all levels where it exists.
 
-The time complexity for search, insertion, and deletion in a skip list is O(log n) on average.
+The time complexity for search, insertion, and deletion in a skip list is O(log n) on average. The worst case is O(n), but it is very unlikely.
 
 ## Skip Lists in Redis
 
-Redis uses skip lists to implement larger **sorted sets** (data type `zset`). Small ones use a more compact format, [covered below](#small-sorted-sets-use-a-listpack). A sorted set is a collection of unique elements, each associated with a score. The elements are stored in order of their scores, allowing efficient range queries and rank-based operations.
+Redis uses skip lists to implement larger **sorted sets** (data type `zset`). Small ones use a more compact format, [covered below](#small-sorted-sets-use-a-listpack). A sorted set is a collection of unique elements, each associated with a score. The elements are stored in order of their scores (elements with the same score are sorted alphabetically, byte by byte), allowing efficient range queries and rank-based operations.
 
 ### Why Skip Lists?
 
 Skip lists are chosen for sorted sets in Redis because:
-- They provide predictable performance with O(log n) complexity for search, insertion, and deletion.
+- Search, insertion, and deletion take O(log n) time on average, similar to balanced trees.
 - They are simple to implement and maintain compared to balanced trees.
 - They allow efficient range queries, which are essential for many Redis use cases.
 
@@ -74,7 +74,7 @@ OBJECT ENCODING scores
 
 For a larger sorted set, the output is `"skiplist"`.
 
-## String Sets in Redis
+## Strings in Redis
 
 Strings are the simplest and most commonly used data type in Redis. A string in Redis is a sequence of bytes, and it can represent text, numbers, or binary data. Strings are versatile and can be used in a variety of ways.
 
@@ -88,7 +88,7 @@ Strings are the simplest and most commonly used data type in Redis. A string in 
 
 - **Caching**: Store frequently accessed data, such as user sessions or configuration settings.
 - **Counters**: Use strings to implement counters with commands like `INCR` and `DECR`.
-- **Message Queues**: Store messages or tasks in a serialized format for processing.
+- **Serialized Objects**: Store a whole object, such as a JSON document, under one key. (For message queues, use lists or streams instead.)
 
 ### Commands for Strings
 
@@ -96,10 +96,10 @@ Here are some commonly used commands for working with strings in Redis:
 
 - `SET key value`: Set the value of a key.
 - `GET key`: Get the value of a key.
-- `APPEND key value`: Append a value to an existing key.
+- `APPEND key value`: Append a value to a key, creating the key if it doesn't exist.
 - `INCR key`: Increment the value of a key by 1.
 - `DECR key`: Decrement the value of a key by 1.
-- `STRLEN key`: Get the length of the value stored at a key.
+- `STRLEN key`: Get the length, in bytes, of the value stored at a key.
 
 ### Example
 
@@ -123,9 +123,9 @@ Strings are a fundamental building block in Redis and are often used in combinat
 
 Redis achieves its speed through several design choices:
 - **In-Memory Storage**: All data is stored in memory, eliminating the need for disk I/O during normal operations.
-- **Efficient Data Structures**: Redis uses optimized data structures like skip lists, hash tables, and compressed lists to minimize overhead.
-- **Single-Threaded Model**: Redis processes commands sequentially in a single thread, avoiding the complexity of thread synchronization.
-- **Pipelining**: Redis supports pipelining, allowing multiple commands to be sent in a single request, reducing network latency.
+- **Efficient Data Structures**: Redis uses optimized data structures like skip lists, hash tables, and listpacks to minimize overhead.
+- **Single-Threaded Command Execution**: Redis runs commands one at a time in a single thread, avoiding the cost of locks and thread synchronization. Other threads help with work such as disk syncs and, if enabled, network I/O.
+- **Pipelining**: Redis supports pipelining, which lets a client send multiple commands without waiting for each reply. This saves network round trips.
 
 ## Conclusion
 
