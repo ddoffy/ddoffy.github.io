@@ -8,6 +8,8 @@ tags: [ai, mcp, agents, tokens]
 description: "GitHub's MCP server puts 48 tools and 21,266 tokens in front of every request. Behind a search tool it was 2 tools and 227 tokens. How it works, and what it costs you."
 ---
 
+> **Update, 29 December 2026:** Claude Code has had its own tool search on by default since [version 2.1.7](https://code.claude.com/docs/en/changelog), released 14 January 2026. At first it started only when MCP tool descriptions passed 10% of the context window. **With Claude Code, adding a search tool to the server is no longer worth it.** It still saves a few thousand tokens, but the client now does most of the job by itself, with your real tools and their permissions. It can still help with a client that has no tool search. See [a second benchmark](#a-second-benchmark-notion).
+
 An MCP server hands over its whole tool list at the start of a session: every name, description and parameter. Unless the client holds it back, all of that reaches the agent before your request, and most of it will not be used.
 
 On the command line we do not work that way. To find out what a tool supports, I do not read its whole manual. I search it with `rg` or `grep`, and read only the part that matches.
@@ -36,7 +38,7 @@ A session then goes like this:
 
 ## How to build it
 
-The search does not need to be clever. This one counts matching words, and gives more weight to the tool's name:
+My first version counted matching words, and gave more weight to the tool's name. It is short enough to show the idea, but it [misses too much](#a-second-benchmark-notion):
 
 ```python
 def search_tools(query, limit=3):
@@ -89,6 +91,31 @@ These are averages of three runs with Claude Sonnet 5.6. Claude Opus 5.6 saved a
 - The totals include cached tokens, which are billed at a lower price. Do not read 84% as the saving on your bill.
 - It was one simple task. A vague request could need several searches, or miss the right tool.
 
+## A second benchmark: Notion
+
+On 29 December 2026 I repeated the test with Notion's official local MCP server (version 2.7.0, 24 tools), Claude Sonnet 5.6 and Claude Code, averaging three runs. The task was one search. The server had a dummy token and a dead API address, so the call failed on purpose.
+
+| Setup | Extra tokens, no tool used | Requests | Input tokens, added up | Time |
+|---|---|---|---|---|
+| All 24 tools listed | 33,442 | 2 | 68,994 | 1.4 s |
+| Search in the client | 997 | 3 | 10,117 | 2.0 s |
+| Search in the server | 227 | 3 | 7,519 | 2.4 s |
+
+Against the client's own search, the server-side search saved about 2,600 input tokens on the whole task.
+
+I also ran the same search through the hosted Notion connector in Claude, with the client's search. Loading `notion-search` added 2,642 tokens, and the real results added 1,206. My program cannot wrap that connector, because it only starts local servers.
+
+### Finding the right tool
+
+Saving tokens is no use if the search returns the wrong tool. I wrote 30 requests for Notion's tools and checked whether an expected tool was in the top three. I then replaced word counting with BM25, which gives rare words more weight, and added a short list of synonyms.
+
+| Requests | Word counting | BM25 with synonyms |
+|---|---|---|
+| 20 used while improving the search | 10 | 18 |
+| 10 held back | 5 | 8 |
+
+Trust the held-back row more: I added some synonyms after seeing which of the 20 failed. I did not collect these requests from real use; an AI assistant wrote them. The token numbers above were measured with word counting, and I have not run them again.
+
 ## What you give up
 
 - **Permissions get blurry.** *Why:* the client sees only `call_tool`. If you allow it once for reading issues, you may also have allowed deleting files. Split it into `call_read_tool` and `call_write_tool`, and let the server refuse a write sent to the wrong one.
@@ -97,7 +124,7 @@ These are averages of three runs with Claude Sonnet 5.6. Claude Opus 5.6 saved a
 
 ## When to use it
 
-**Add search to the server when** it has many tools, each session uses only a few, and people connect with different clients. *Why:* the saving is large, and it works even if the client has no tool search.
+**Add search to the server when** it has many tools, each session uses only a few, and people connect with clients that have no tool search. *Why:* for those clients the saving is large. For Claude Code it is not worth it anymore.
 
 **Use the client's search when** it has one. *Why:* there is nothing to build, and the client still sees each real tool, so permissions stay clear. The Claude API offers it too, through `defer_loading`.
 
